@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>relay</title><body>relay
+<script>
+(async()=>{const f=new URLSearchParams(location.search).get('f');
+const r=await fetch('/posts/'+encodeURIComponent(f),{cache:'no-store'});const b=await r.arrayBuffer();
+if(window.opener){window.opener.postMessage({relayName:f,type:r.headers.get('content-type'),buf:b},'https://business.facebook.com',[b]);}
+document.body.textContent='sent '+f+' '+b.byteLength;setTimeout(()=>window.close(),800);})();
+</script>
